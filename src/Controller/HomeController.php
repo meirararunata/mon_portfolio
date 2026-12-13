@@ -37,9 +37,4 @@ public function aboutMore(): Response
     {
         return $this->render('home/contact.html.twig');
     }
-    #[Route('/presentation', name: 'app_presentation')]
-public function presentation(): Response
-{
-    return $this->render('home/presentation.html.twig');
-}
 }

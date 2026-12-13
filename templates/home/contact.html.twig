@@ -1,15 +1,170 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Contact - Mon Portfolio{% endblock %}
+{% block title %}Contact - Manal{% endblock %}
 
 {% block body %}
+    {#
+        Pour modifier la page, change uniquement ces lignes.
+        linkedin : colle l'adresse de ton profil (ex. https://www.linkedin.com/in/ton-nom). Laisse '' pour cacher le bouton.
+    #}
+    {% set email = 'Manal.ferdaoui@etu.univ-st-etienne.fr' %}
+    {% set linkedin = '' %}
+    {% set github = 'https://github.com/meirararunata' %}
+    {% set objet = 'Prise de contact depuis votre portfolio' %}
+    {% set message = "Bonjour Manal,\n\nJe vous contacte au sujet de :\n\n\nCordialement," %}
+
+    <style>
+        .contact-card {
+            max-width: 760px;
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 40px 30px;
+            border: 1px solid rgba(243, 213, 217, 0.2);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        .dispo {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 30px;
+            background: rgba(217, 150, 184, 0.15);
+            border: 1px solid var(--rose-vif);
+            color: var(--rose-light);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+        }
+        .dispo::before {
+            content: "";
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #7be0a6;
+            margin-right: 10px;
+            box-shadow: 0 0 10px #7be0a6;
+        }
+        .contact-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        .contact-actions .bubble {
+            padding: 20px 35px;
+            font-size: 0.95rem;
+        }
+        .bubble-principal {
+            background: linear-gradient(135deg, var(--rose-vif), var(--mauve));
+            border-color: var(--rose-light);
+        }
+        .email-ligne {
+            margin-top: 35px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: var(--rose-light);
+        }
+        .email-ligne code {
+            font-family: inherit;
+            color: white;
+            overflow-wrap: anywhere;
+        }
+        .btn-copier {
+            font-family: inherit;
+            font-size: 0.75rem;
+            color: var(--rose-light);
+            background: none;
+            border: 1px solid var(--rose-light);
+            border-radius: 20px;
+            padding: 6px 14px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-copier:hover {
+            background: var(--rose-light);
+            color: black;
+        }
+        .infos {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 40px;
+            font-size: 0.85rem;
+            font-weight: 300;
+            color: var(--rose-medium);
+        }
+        .infos strong {
+            color: white;
+            font-weight: 600;
+        }
+        @media (max-width: 700px) {
+            .navbar { gap: 4px; flex-wrap: wrap; }
+            .navbar a { padding: 8px 12px; letter-spacing: 1px; }
+            .navbar a:hover { letter-spacing: 1px; }
+            h1 { font-size: 3rem; }
+            .contact-card { margin-left: 12px; margin-right: 12px; padding: 30px 20px; }
+            .contact-actions .bubble { width: 100%; box-sizing: border-box; text-align: center; }
+        }
+    </style>
+
     <div class="intro-container">
         <span class="intro-text">Me joindre</span>
         <h1>CONTACT</h1>
-        <span class="intro-text">Email : Manal.ferdaoui@etu.univ-st-etienne.fr</span>
     </div>
 
-    <div class="bubble-container">
-        <a href="https://github.com/yurnaasu" class="bubble">GitHub</a>
+    <div class="contact-card">
+        <span class="dispo">Recherche un contrat d'alternance, 2 ans  ou plus à partir de septembre 2027</span>
+
+        <div class="contact-actions">
+            <a href="mailto:{{ email }}?subject={{ objet|url_encode }}&body={{ message|url_encode }}" class="bubble bubble-principal">M'envoyer un mail</a>
+            <a href="{{ asset('documents/CV_Manal_Ferdaoui.pdf') }}" class="bubble" data-cv-ouvrir>Télécharger mon CV</a>
+            <a href="{{ github }}" target="_blank" rel="noopener" class="bubble">GitHub</a>
+            {% if linkedin %}
+                <a href="{{ linkedin }}" target="_blank" rel="noopener" class="bubble">LinkedIn</a>
+            {% endif %}
+        </div>
+
+        <div class="email-ligne">
+            <span>Ou écrivez-moi à</span>
+            <code id="email-texte">{{ email }}</code>
+            <button type="button" class="btn-copier" id="btn-copier">Copier l'adresse</button>
+        </div>
+
+        <div class="infos">
+            <span><strong>Basée à</strong> Roanne</span>
+            <span><strong>Réponse</strong> sous 48 h</span>
+            <span><strong>Formation</strong> BUT R&amp;T, IUT de Roanne</span>
+        </div>
     </div>
+
+    <script>
+        (function () {
+            var btn = document.getElementById('btn-copier');
+            var txt = document.getElementById('email-texte');
+            if (!btn || !txt) { return; }
+            btn.addEventListener('click', function () {
+                function ok() { btn.textContent = 'Adresse copiée'; setTimeout(function () { btn.textContent = "Copier l'adresse"; }, 2000); }
+                function secours() {
+                    var r = document.createRange(); r.selectNodeContents(txt);
+                    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+                    btn.textContent = 'Sélectionnée, faites Ctrl+C';
+                }
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(txt.textContent.trim()).then(ok, secours);
+                } else { secours(); }
+            });
+        })();
+    </script>
+
+    {{ include('partials/_cv_dialog.html.twig') }}
 {% endblock %}

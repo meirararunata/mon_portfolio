@@ -1,15 +1,19 @@
 {% extends 'base.html.twig' %}
 
+{% block title %}Mon CV - Manal{% endblock %}
+
 {% block body %}
     <div class="intro-container">
         <span class="intro-text">Mon parcours</span>
         <h1>MON CV</h1>
         <p style="color: var(--rose-medium); font-size: 1.1rem; max-width: 600px; margin: 20px auto;">
-            Cliquez ci-dessous pour télécharger mon CV au format PDF.
+            Cliquez ci-dessous pour récupérer mon CV, dans le format de votre choix.
         </p>
     </div>
 
     <div class="bubble-container">
-        <a href="{{ asset('image.jpg') }}" target="_blank" class="bubble">cv non disponible </a>
+        <a href="{{ asset('documents/CV_Manal_Ferdaoui.pdf') }}" class="bubble" data-cv-ouvrir>Télécharger mon CV</a>
     </div>
+
+    {{ include('partials/_cv_dialog.html.twig') }}
 {% endblock %}

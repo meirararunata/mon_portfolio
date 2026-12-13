@@ -1,9 +1,64 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Mes Compétences RT1 - Manal{% endblock %}
+{% block title %}Mes Compétences - Manal{% endblock %}
 
 {% block body %}
+    {#
+        Pour mettre à jour la page, modifie uniquement ce bloc.
+        - preuve : nom du bouton, et url : lien vers ta vraie preuve (un extrait ciblé, pas un compte-rendu de TP entier)
+        - niveau : de 0 (pas encore évalué) à 4 (autonome), repris de ta feuille preuve dans l'Excel
+        - synthese : bilan, appris, retravailler, projet (laisse '' tant que tu n'as pas écrit le texte)
+    #}
+    {% set competences = [
+        {
+            id: 'rt1', code: 'RT1',
+            titre: 'Administrer les réseaux et l\'Internet',
+            desc: 'Focus sur l\'installation, la configuration et la maintenance des infrastructures réseaux.',
+            niveau_nom: 'Assister l’administrateur du réseau',
+            acs: [
+                { code: 'AC11.01', label: 'Maîtriser les lois fondamentales de l’électricité (Équipements R&T).', preuve: 'Compte-rendu TP Élec', url: '#', niveau: 3 },
+                { code: 'AC11.02', label: 'Comprendre l’architecture des systèmes numériques et codage.', preuve: 'Exercices Binaire/Hexa', url: '#', niveau: 1 },
+                { code: 'AC11.03', label: 'Configurer les fonctions de base du réseau local.', preuve: 'TP Cisco Packet Tracer', url: '#', niveau: 0 },
+                { code: 'AC11.04', label: 'Maîtriser les principes fondamentaux des OS (Linux/Windows).', preuve: 'Admin Shell / Bash', url: '#', niveau: 2 },
+                { code: 'AC11.05', label: 'Savoir identifier les dysfonctionnements du réseau local.', preuve: 'Analyse Wireshark', url: '#', niveau: 1 },
+                { code: 'AC11.06', label: 'Installer un poste client et expliquer la procédure.', preuve: 'Fiche Procédure Installation', url: '#', niveau: 0 }
+            ],
+            synthese: { bilan: '', appris: '', retravailler: '', projet: '' }
+        },
+        {
+            id: 'rt2', code: 'RT2',
+            titre: 'Connecter les entreprises et les usagers',
+            desc: 'Focus sur les transmissions, les supports physiques et la téléphonie sur IP.',
+            niveau_nom: 'Découvrir les transmissions et la ToIP',
+            acs: [
+                { code: 'AC12.01', label: 'Mesurer et analyser les signaux.', preuve: 'Preuve à ajouter', url: '#', niveau: 0 },
+                { code: 'AC12.02', label: 'Caractériser des systèmes de transmission élémentaires et découvrir la modélisation mathématique de leur fonctionnement.', preuve: 'Preuve à ajouter', url: '#', niveau: 0 },
+                { code: 'AC12.03', label: 'Déployer des supports de transmission.', preuve: 'Preuve à ajouter', url: '#', niveau: 0 },
+                { code: 'AC12.04', label: 'Connecter les systèmes de ToIP.', preuve: 'Preuve à ajouter', url: '#', niveau: 0 },
+                { code: 'AC12.05', label: 'Communiquer avec un tiers (client, collaborateur…) et adapter son discours et sa langue à son interlocuteur.', preuve: 'Preuve à ajouter', url: '#', niveau: 0 }
+            ],
+            synthese: { bilan: '', appris: '', retravailler: '', projet: '' }
+        },
+        {
+            id: 'rt3', code: 'RT3',
+            titre: 'Créer des outils et des applications informatiques pour les R&T',
+            desc: 'Focus sur la programmation, le web et le travail collaboratif.',
+            niveau_nom: 'S’intégrer dans un service informatique',
+            acs: [
+                { code: 'AC13.01', label: 'Utiliser un système informatique et ses outils.', preuve: 'Preuve à ajouter', url: '#', niveau: 0 },
+                { code: 'AC13.02', label: 'Lire, exécuter, corriger et modifier un programme.', preuve: 'Preuve à ajouter', url: '#', niveau: 0 },
+                { code: 'AC13.03', label: 'Traduire un algorithme, dans un langage et pour un environnement donné.', preuve: 'Preuve à ajouter', url: '#', niveau: 0 },
+                { code: 'AC13.04', label: 'Connaître l\'architecture et les technologies d\'un site Web.', preuve: 'Preuve à ajouter', url: '#', niveau: 0 },
+                { code: 'AC13.05', label: 'Choisir les mécanismes de gestion de données adaptés au développement de l\'outil et argumenter ses choix.', preuve: 'Preuve à ajouter', url: '#', niveau: 0 },
+                { code: 'AC13.06', label: 'S\'intégrer dans un environnement propice au développement et au travail collaboratif.', preuve: 'Preuve à ajouter', url: '#', niveau: 0 }
+            ],
+            synthese: { bilan: '', appris: '', retravailler: '', projet: '' }
+        }
+    ] %}
+
     <style>
+        html { scroll-behavior: smooth; }
+        .comp-section { scroll-margin-top: 90px; }
         .table-container {
             max-width: 1100px;
             margin: 40px auto;
@@ -71,83 +126,154 @@
         .stars {
             color: #FFD700;
             letter-spacing: 2px;
+            white-space: nowrap;
+        }
+        .comp-titre {
+            text-align: center;
+            margin-top: 90px;
+        }
+        .comp-titre h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 0;
+            background: linear-gradient(to bottom, var(--rose-light), var(--rose-vif));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .synthese {
+            max-width: 1100px;
+            margin: 30px auto;
+            background: rgba(243, 213, 217, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 30px;
+            border: 1px solid rgba(243, 213, 217, 0.2);
+        }
+        .synthese h3.titre {
+            color: var(--rose-light);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+            margin: 0 0 20px 0;
+        }
+        .synthese-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+        .synthese-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 20px;
+        }
+        .synthese-item h4 {
+            color: var(--rose-vif);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0 0 10px 0;
+        }
+        .synthese-item p {
+            color: white;
+            font-weight: 300;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .a-completer { opacity: 0.5; font-style: italic; }
+        .legende {
+            text-align: center;
+            font-size: 0.75rem;
+            opacity: 0.6;
+            margin-top: 15px;
+            letter-spacing: 1px;
+        }
+        @media (max-width: 700px) {
+            .comp-titre h2 { font-size: 2rem; }
+            h1 { font-size: 3rem; }
+            .navbar { gap: 4px; flex-wrap: wrap; }
+            .navbar a { padding: 8px 12px; letter-spacing: 1px; }
+            .navbar a:hover { letter-spacing: 1px; }
+            .table-container, .synthese { margin-left: 12px; margin-right: 12px; padding: 20px; }
         }
     </style>
 
     <div class="intro-container">
         <span class="intro-text">E-Portfolio / SAE 1.04</span>
-        <h1>COMPÉTENCE RT1</h1>
+        <h1>MES COMPÉTENCES</h1>
         <p style="color: var(--rose-medium); margin-top: 20px; max-width: 700px; margin-left: auto; margin-right: auto;">
-            <strong>Administrer les réseaux et l'Internet</strong> : Focus sur l'installation, la configuration et la maintenance des infrastructures réseaux.
+            Les trois compétences de la 1ère année de BUT R&amp;T, avec mes preuves et mon niveau pour chaque apprentissage critique.
         </p>
     </div>
 
-    <div class="table-container">
-        <table>
-            <thead>
-                <tr>
-                    <th>Code AC</th>
-                    <th>Apprentissage Critique (Référentiel BUT1)</th>
-                    <th>Preuves / Projets</th>
-                    <th>Niveau</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr class="rt-header">
-                    <td colspan="4">RT1 - Niveau 1 : Assister l’administrateur du réseau</td>
-                </tr>
-                
-                {# AC 11.01 #}
-                <tr>
-                    <td><span class="badge-ac">AC11.01</span></td>
-                    <td>Maîtriser les lois fondamentales de l’électricité (Équipements R&T).</td>
-                    <td><a href="#" class="btn-preuve">Compte-rendu TP Élec</a></td>
-                    <td class="stars">★★★☆☆</td>
-                </tr>
-
-                {# AC 11.02 #}
-                <tr>
-                    <td><span class="badge-ac">AC11.02</span></td>
-                    <td>Comprendre l’architecture des systèmes numériques et codage.</td>
-                    <td><a href="#" class="btn-preuve">Exercices Binaire/Hexa</a></td>
-                    <td class="stars">★☆☆☆☆</td>
-                </tr>
-
-                {# AC 11.03 #}
-                <tr>
-                    <td><span class="badge-ac">AC11.03</span></td>
-                    <td>Configurer les fonctions de base du réseau local.</td>
-                    <td><a href="#" class="btn-preuve">TP Cisco Packet Tracer</a></td>
-                    <td class="stars">☆☆☆☆☆</td>
-                </tr>
-
-                {# AC 11.04 #}
-                <tr>
-                    <td><span class="badge-ac">AC11.04</span></td>
-                    <td>Maîtriser les principes fondamentaux des OS (Linux/Windows).</td>
-                    <td><a href="#" class="btn-preuve">Admin Shell / Bash</a></td>
-                    <td class="stars">★★☆☆☆</td>
-                </tr>
-
-                {# AC 11.05 #}
-                <tr>
-                    <td><span class="badge-ac">AC11.05</span></td>
-                    <td>Savoir identifier les dysfonctionnements du réseau local.</td>
-                    <td><a href="#" class="btn-preuve">Analyse Wireshark</a></td>
-                    <td class="stars">★☆☆☆☆</td>
-                </tr>
-
-                {# AC 11.06 #}
-                <tr>
-                    <td><span class="badge-ac">AC11.06</span></td>
-                    <td>Installer un poste client et expliquer la procédure.</td>
-                    <td><a href="#" class="btn-preuve">Fiche Procédure Installation</a></td>
-                    <td class="stars">☆☆☆☆☆</td>
-                </tr>
-
-            </tbody>
-        </table>
+    {# Raccourcis vers les 3 compétences #}
+    <div class="bubble-container" style="padding-bottom: 0;">
+        {% for c in competences %}
+            <a href="#{{ c.id }}" class="bubble">{{ c.code }}</a>
+        {% endfor %}
     </div>
+
+    {% for c in competences %}
+        <section class="comp-section" id="{{ c.id }}">
+            <div class="comp-titre">
+                <span class="intro-text" style="margin: 0 0 10px 0;">Compétence {{ loop.index }} / {{ competences|length }}</span>
+                <h2>{{ c.code }}</h2>
+                <p style="color: var(--rose-medium); margin-top: 20px; max-width: 700px; margin-left: auto; margin-right: auto; padding: 0 16px;">
+                    <strong>{{ c.titre }}</strong> : {{ c.desc }}
+                </p>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Code AC</th>
+                            <th>Apprentissage Critique (Référentiel BUT1)</th>
+                            <th>Preuves / Projets</th>
+                            <th>Niveau</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="rt-header">
+                            <td colspan="4">{{ c.code }} - Niveau 1 : {{ c.niveau_nom }}</td>
+                        </tr>
+                        {% for ac in c.acs %}
+                            <tr>
+                                <td><span class="badge-ac">{{ ac.code }}</span></td>
+                                <td>{{ ac.label }}</td>
+                                <td><a href="{{ ac.url }}" class="btn-preuve">{{ ac.preuve }}</a></td>
+                                <td class="stars" title="{{ ac.niveau }} sur 4">{% for i in 1..4 %}{{ i <= ac.niveau ? '★' : '☆' }}{% endfor %}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <p class="legende">Niveau de 1 (débutant) à 4 (autonome), repris de mes auto-évaluations. ☆☆☆☆ = pas encore évalué.</p>
+            </div>
+
+            <div class="synthese">
+                <h3 class="titre">Synthèse de la compétence {{ c.code }}</h3>
+                <div class="synthese-grid">
+                    {% set blocs = [
+                        { titre: 'Ce que je sais faire aujourd\'hui', texte: c.synthese.bilan },
+                        { titre: 'Ce que j\'ai appris sur moi', texte: c.synthese.appris },
+                        { titre: 'À retravailler', texte: c.synthese.retravailler },
+                        { titre: 'Lien avec mon projet', texte: c.synthese.projet }
+                    ] %}
+                    {% for b in blocs %}
+                        <div class="synthese-item">
+                            <h4>{{ b.titre }}</h4>
+                            {% if b.texte %}
+                                <p>{{ b.texte }}</p>
+                            {% else %}
+                                <p class="a-completer">À compléter.</p>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+    {% endfor %}
 
     <div style="text-align: center; margin: 50px 0;">
         <a href="{{ path('app_home') }}" class="bubble" style="font-size: 0.8rem;">← RETOUR À L'ACCUEIL</a>
