@@ -1,46 +1,438 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Learn More - Manal{% endblock %}
+{% block title %}En savoir plus - Manal{% endblock %}
 
 {% block body %}
-    <div class="intro-container">
-        <span class="intro-text">Get to know me better</span>
-        <h1>LEARN MORE</h1>
-    </div>
+{# ====== Contenu modifiable ====== #}
+{% set hobbies = [
+    { n: "01", title: "Photographie", text: "J'aime capturer des instants, jouer avec la lumière naturelle et trouver le bon cadrage. C'est ma façon de regarder le quotidien autrement.", tags: ["Lumière naturelle", "Portrait", "Paysage"] },
+    { n: "02", title: "Design graphique", text: "Affiches, identités visuelles, maquettes d'interfaces : je crée pour donner une personnalité à mes idées, avec une vraie attention aux détails.", tags: ["Figma", "Photoshop", "UX/UI"] },
+    { n: "03", title: "Jeux vidéo", text: "Je joue à Valorant, où la stratégie et l'esprit d'équipe comptent autant que la précision. J'aime aussi les jeux de rôle, qui m'ont donné envie de créer mon propre serveur.", tags: ["Valorant", "Stratégie", "Esprit d'équipe"] },
+    { n: "04", title: "Sport", text: "Le sport est mon équilibre entre les cours et le reste. Il m'apprend la régularité, l'énergie et le dépassement de soi.", tags: ["Régularité", "Énergie", "Dépassement de soi"] },
+    { n: "05", title: "Programmation", text: "Je code un serveur FiveM roleplay, Unity Legacy, en accès libre. J'y apprends à structurer un projet, corriger des bugs et écouter une communauté.", tags: ["FiveM", "Lua", "Communauté"] },
+    { n: "06", title: "Veille technologique", text: "Réseaux, cybersécurité, nouveautés tech : j'aime comprendre comment fonctionne ce que j'utilise tous les jours.", tags: ["Cybersécurité", "Réseaux", "Nouveautés"] }
+] %}
 
-    {# Hobbies #}
-    <div class="intro-container" style="margin-top: 50px;">
-        <span class="intro-text" style="font-size: 0.8rem; letter-spacing: 5px;">My Passions & Hobbies</span>
-        <div class="bubble-container">
-            <div class="bubble">Photography</div>
-            <div class="bubble">Graphic Design</div>
-            <div class="bubble">Tech News</div>
-        </div>
-        <p style="color: var(--rose-medium); margin-top: 20px;">
-            I am passionate about capturing moments and creating digital art. 
-            I also spend a lot of time learning new technologies in the R&T field.
+{% set qualities = ["Curieuse", "Persévérante", "Créative", "Organisée", "Esprit d'équipe"] %}
+
+{% set funfacts = [
+    "Je ne peux pas réviser sans musique dans les oreilles.",
+    "Je peux passer autant de temps sur un détail de lumière dans une photo que sur une ligne de code.",
+    "J'apprends mieux en construisant : mon serveur FiveM est né comme ça.",
+    "Après une partie, un entraînement ou une sortie photo, je suis prête pour la suite."
+] %}
+
+{% set projects = [
+    {
+        id: "fivem",
+        category: "Développement",
+        image: null,
+        title: "Serveur FiveM : Unity Legacy",
+        summary: "Un serveur roleplay en accès libre que je développe.",
+        context: "Unity Legacy est un serveur de jeu de rôle sur FiveM, ouvert à tous. Je le programme et le fais évoluer pour offrir une expérience riche à la communauté.",
+        tasks: ["Écriture et adaptation de scripts pour les métiers, l'économie et les véhicules", "Gestion de la base de données et des sauvegardes", "Tests, corrections de bugs et mises à jour régulières"],
+        tools: ["FiveM", "Lua", "MySQL", "Discord"],
+        result: "Un serveur accessible à tous, qui évolue grâce aux retours des joueurs.",
+        link: "#",
+        link_label: "Rejoindre le serveur"
+    },
+    {
+        id: "photo",
+        category: "Photographie",
+        image: "img1.png",
+        gallery: ["img1.png", "img2.jpg", "img4.jpg", "img5.jpg", "img6.jpg"],
+        title: "Galerie photo",
+        summary: "Une sélection de mes photos préférées.",
+        context: "J'aime la lumière naturelle, les cadrages simples et les moments pris sur le vif. Cette galerie rassemble les images qui me ressemblent.",
+        tasks: ["Prise de vue en extérieur, en lumière naturelle", "Retouche légère pour garder un rendu naturel", "Sélection des images qui racontent quelque chose"],
+        tools: ["Appareil photo", "Lightroom", "Retouche"],
+        result: "Une série de photos cohérente, avec ma façon de voir les choses."
+    },
+    {
+        id: "design",
+        category: "Design",
+        image: "images/manalfr.jpg",
+        title: "Identité visuelle et maquette",
+        summary: "Une palette rose et une maquette d'interface.",
+        context: "Je voulais créer une identité visuelle cohérente et l'appliquer à une interface, jusqu'au moindre détail.",
+        tasks: ["Choix d'une palette de couleurs et d'une typographie", "Création des maquettes sur Figma", "Tests auprès de camarades pour améliorer la lisibilité"],
+        tools: ["Figma", "Photoshop", "UX/UI"],
+        result: "Une maquette cliquable, claire et fidèle à mon univers."
+    },
+    {
+        id: "reseau",
+        category: "Réseau",
+        image: null,
+        title: "Mini réseau d'entreprise",
+        summary: "Simulation d'un réseau avec VLAN et routage.",
+        context: "Projet réalisé en cours : concevoir le réseau d'une petite entreprise avec plusieurs services bien séparés.",
+        tasks: ["Découpage du réseau en VLAN", "Configuration du routage entre les VLAN", "Mise en place du DHCP et tests de connectivité"],
+        tools: ["Cisco Packet Tracer", "VLAN", "Routage", "DHCP"],
+        result: "Tous les services communiquent correctement et les invités n'ont accès qu'à Internet."
+    }
+] %}
+
+{% set steps = [
+    { year: "2026", title: "1re année de BUT R&T", text: "Je pose les bases : réseaux, systèmes, programmation et télécoms." },
+    { year: "2027", title: "2e année et stage", text: "Je choisis mon parcours et je découvre le monde de l'entreprise." },
+    { year: "Ensuite", title: "Me spécialiser", text: "Cybersécurité, réseaux mobiles ou développement : je garde les portes ouvertes." }
+] %}
+
+<style>
+    .about {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 40px 20px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 80px;
+        text-align: center;
+    }
+    .about-section {
+        width: 100%;
+        animation: about-fade 0.8s ease both;
+    }
+    .about-section:nth-child(2) { animation-delay: 0.1s; }
+    .about-section:nth-child(3) { animation-delay: 0.2s; }
+    .about-section:nth-child(4) { animation-delay: 0.3s; }
+
+    @keyframes about-fade {
+        from { opacity: 0; transform: translateY(16px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .about-section { animation: none; }
+        .about-card, .about-card:hover, .about-card:focus-visible { transition: none; transform: none; }
+        .about-gallery a img, .about-gallery a:hover img { transition: none; transform: none; }
+    }
+
+    .about-label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        font-size: 0.8rem;
+        letter-spacing: 5px;
+        margin-bottom: 32px;
+    }
+    .about-label::before,
+    .about-label::after {
+        content: "";
+        width: 48px;
+        height: 1px;
+        background: color-mix(in srgb, var(--rose-light) 45%, transparent);
+    }
+
+    .about-hero h1 { margin: 8px 0 0; letter-spacing: 0.12em; }
+    .about-lead {
+        color: var(--rose-medium);
+        font-size: 1.1rem;
+        font-weight: 300;
+        line-height: 1.8;
+        max-width: 700px;
+        margin: 28px auto 0;
+    }
+
+    .about-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 28px;
+    }
+
+    /* Grandes cartes de passions */
+    .about-box {
+        padding: 40px 32px 36px;
+        text-align: left;
+        border: 1px solid color-mix(in srgb, var(--rose-light) 55%, transparent);
+        border-radius: 30px;
+        background: color-mix(in srgb, var(--rose-light) 6%, transparent);
+        display: flex;
+        flex-direction: column;
+    }
+    .about-box .num {
+        color: var(--rose-vif);
+        font-size: 0.85rem;
+        letter-spacing: 4px;
+        margin-bottom: 16px;
+    }
+    .about-box h3 { color: var(--rose-light); margin: 0 0 14px; font-size: 1.4rem; }
+    .about-box p { opacity: 0.85; line-height: 1.75; margin: 0 0 24px; flex: 1; }
+    .about-box .about-tags { justify-content: flex-start; gap: 8px; }
+    .about-box .about-tags span {
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid color-mix(in srgb, var(--rose-light) 40%, transparent);
+        color: var(--rose-medium);
+    }
+
+    .about-tags {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+    }
+    .about-tag { font-size: 0.9rem; padding: 14px 26px; }
+
+    .about-facts {
+        list-style: none;
+        margin: 36px auto 0;
+        padding: 0;
+        max-width: 640px;
+        display: grid;
+        gap: 14px;
+        text-align: left;
+    }
+    .about-facts li {
+        padding: 16px 22px;
+        border-left: 2px solid var(--rose-vif);
+        background: color-mix(in srgb, var(--rose-light) 5%, transparent);
+        border-radius: 0 16px 16px 0;
+        color: var(--rose-medium);
+        line-height: 1.6;
+    }
+
+    /* Cartes de projets cliquables */
+    .about-card {
+        font: inherit;
+        color: inherit;
+        text-align: left;
+        padding: 0;
+        cursor: pointer;
+        overflow: hidden;
+        border: 1px solid color-mix(in srgb, var(--rose-light) 55%, transparent);
+        border-radius: 24px;
+        background: color-mix(in srgb, var(--rose-light) 6%, transparent);
+        transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .about-card:hover,
+    .about-card:focus-visible {
+        transform: translateY(-6px);
+        border-color: var(--rose-vif);
+        box-shadow: 0 18px 40px color-mix(in srgb, var(--rose-vif) 25%, transparent);
+        outline: none;
+    }
+    .about-thumb {
+        position: relative;
+        height: 150px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--rose-light);
+        font-size: 0.8rem;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        background: linear-gradient(135deg,
+            color-mix(in srgb, var(--rose-vif) 45%, transparent),
+            color-mix(in srgb, var(--rose-light) 15%, transparent));
+    }
+    .about-thumb img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .about-thumb .cat {
+        position: absolute;
+        left: 16px;
+        bottom: 14px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(4px);
+        font-size: 0.65rem;
+        letter-spacing: 3px;
+    }
+    .about-card-body { padding: 20px 22px 24px; }
+    .about-card-body h3 { color: var(--rose-light); margin: 0 0 8px; font-size: 1.1rem; }
+    .about-card-body p { opacity: 0.8; margin: 0 0 16px; font-size: 0.9rem; line-height: 1.6; }
+    .about-more { color: var(--rose-vif); font-size: 0.75rem; letter-spacing: 2px; }
+
+    /* Fenêtre de détail */
+    .about-dialog {
+        width: min(640px, 92vw);
+        max-height: 88vh;
+        padding: 0;
+        border: 1px solid var(--rose-light);
+        border-radius: 28px;
+        background: #1b1216;
+        color: var(--rose-light);
+        text-align: left;
+    }
+    .about-dialog::backdrop { background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(4px); }
+    .about-dialog-body { padding: 36px 32px 32px; }
+    .about-dialog h3 { margin: 0 0 6px; font-size: 1.5rem; }
+    .about-dialog .sub { color: var(--rose-vif); letter-spacing: 3px; font-size: 0.75rem; margin-bottom: 20px; display: block; text-transform: uppercase; }
+    .about-dialog h4 { margin: 24px 0 8px; font-size: 0.8rem; letter-spacing: 3px; color: var(--rose-vif); }
+    .about-dialog p, .about-dialog li { color: var(--rose-medium); line-height: 1.7; }
+    .about-dialog ul { padding-left: 20px; margin: 0; }
+    .about-dialog .about-tags { justify-content: flex-start; gap: 10px; }
+    .about-dialog .about-tags .bubble { font-size: 0.75rem; padding: 8px 16px; }
+
+    .about-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 12px;
+        margin-top: 20px;
+    }
+    .about-gallery a { display: block; overflow: hidden; border-radius: 16px; }
+    .about-gallery img {
+        width: 100%;
+        height: 140px;
+        object-fit: cover;
+        display: block;
+        border-radius: 16px;
+        border: 1px solid color-mix(in srgb, var(--rose-light) 40%, transparent);
+    }
+    .about-gallery a img { transition: transform 0.3s ease; }
+    .about-gallery a:hover img { transform: scale(1.06); }
+
+    .about-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+    .about-actions .bubble { cursor: pointer; font: inherit; font-size: 0.8rem; }
+
+    /* Parcours */
+    .about-steps { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .about-step { padding-top: 20px; border-top: 2px solid var(--rose-vif); text-align: left; }
+    .about-step .year { color: var(--rose-vif); letter-spacing: 4px; font-size: 0.8rem; }
+    .about-step h3 { color: var(--rose-light); margin: 8px 0; }
+    .about-step p { opacity: 0.8; margin: 0; line-height: 1.7; font-size: 0.95rem; }
+
+    .about-footer { width: 100%; padding: 40px 24px 50px; }
+
+    @media (max-width: 600px) {
+        .about { gap: 56px; padding-top: 24px; }
+        .about-label::before, .about-label::after { width: 24px; }
+        .about-box { padding: 32px 24px 28px; }
+        .about-dialog-body { padding: 28px 22px 24px; }
+    }
+</style>
+
+<main class="about">
+
+    {# Introduction #}
+    <section class="about-section about-hero">
+        <span class="intro-text">Faisons connaissance</span>
+        <h1>EN SAVOIR PLUS</h1>
+        <p class="about-lead">
+            Au-delà des études, il y a des passions, des projets et une envie d'apprendre en faisant.
+            Voici ce qui m'anime, ce qui me définit et ce sur quoi j'ai déjà travaillé.
         </p>
-    </div>
+    </section>
 
-    {# Photos de Projets  #}
-   <div class="intro-container" style="margin-top: 50px;">
-    <span class="intro-text" style="font-size: 0.8rem; letter-spacing: 5px;">My Projects Gallery</span>
-    <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 30px;">
-        
-        {# Photo 1 - Assure-toi que le fichier est dans public/images/photo.png #}
-        <div style="width: 250px; height: 150px; background: rgba(255,255,255,0.05); border: 1px solid var(--rose-light); border-radius: 20px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
-            <img src="{{ asset('images/projet2.jpg') }}" alt="Project 1" style="width: 100%; height: 100%; object-fit: cover;">
+    {# Passions #}
+    <section class="about-section">
+        <span class="intro-text about-label">Mes centres d'intérêt</span>
+        <div class="about-grid">
+            {% for h in hobbies %}
+                <article class="about-box">
+                    <span class="num">{{ h.n }}</span>
+                    <h3>{{ h.title }}</h3>
+                    <p>{{ h.text }}</p>
+                    <div class="about-tags">
+                        {% for tag in h.tags %}<span>{{ tag }}</span>{% endfor %}
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    {# Personnalité #}
+    <section class="about-section">
+        <span class="intro-text about-label">Ce qui me définit</span>
+        <div class="about-tags">
+            {% for q in qualities %}
+                <div class="bubble about-tag">{{ q }}</div>
+            {% endfor %}
+        </div>
+        <ul class="about-facts">
+            {% for f in funfacts %}
+                <li>{{ f }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    {# Projets #}
+    <section class="about-section">
+        <span class="intro-text about-label">Mes projets</span>
+        <div class="about-grid">
+            {% for p in projects %}
+                <button type="button" class="about-card" data-open="dialog-{{ p.id }}" aria-haspopup="dialog">
+                    <div class="about-thumb">
+                        {% if p.image %}
+                            <img src="{{ asset(p.image) }}" alt="" onerror="this.remove()">
+                        {% endif %}
+                        <span class="cat">{{ p.category }}</span>
+                    </div>
+                    <div class="about-card-body">
+                        <h3>{{ p.title }}</h3>
+                        <p>{{ p.summary }}</p>
+                        <span class="about-more">VOIR LE DÉTAIL</span>
+                    </div>
+                </button>
+            {% endfor %}
         </div>
 
-        {# Photo 2 - Assure-toi que le fichier est dans public/images/manalfr.jpg #}
-        <div style="width: 250px; height: 150px; background: rgba(255,255,255,0.05); border: 1px solid var(--rose-light); border-radius: 20px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
-            <img src="{{ asset('images/manalfr.jpg') }}" alt="Project 2" style="width: 100%; height: 100%; object-fit: cover;">
-        </div>
-        
-    </div>
-</div>
+        {% for p in projects %}
+            <dialog class="about-dialog" id="dialog-{{ p.id }}" aria-labelledby="title-{{ p.id }}">
+                <div class="about-dialog-body">
+                    <span class="sub">{{ p.category }}</span>
+                    <h3 id="title-{{ p.id }}">{{ p.title }}</h3>
+                    <p>{{ p.context }}</p>
 
-    <div style="text-align: center; margin: 60px 0;">
-        <a href="{{ path('app_home') }}" class="bubble" style="font-size: 0.8rem;">← BACK TO HOME</a>
-    </div>
+                    {% if p.gallery is defined and p.gallery %}
+                        <div class="about-gallery">
+                            {% for g in p.gallery %}
+                                <a href="{{ asset(g) }}" target="_blank" rel="noopener">
+                                    <img src="{{ asset(g) }}" alt="Photo {{ loop.index }} de la galerie" onerror="this.remove()">
+                                </a>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <h4>CE QUE J'AI FAIT</h4>
+                    <ul>
+                        {% for t in p.tasks %}<li>{{ t }}</li>{% endfor %}
+                    </ul>
+
+                    <h4>OUTILS</h4>
+                    <div class="about-tags">
+                        {% for tool in p.tools %}<span class="bubble">{{ tool }}</span>{% endfor %}
+                    </div>
+
+                    <h4>RÉSULTAT</h4>
+                    <p>{{ p.result }}</p>
+
+                    <div class="about-actions">
+                        {% if p.link is defined and p.link %}
+                            <a href="{{ p.link }}" class="bubble" target="_blank" rel="noopener" style="background: var(--rose-vif); color: white;">{{ p.link_label|default('Voir') }}</a>
+                        {% endif %}
+                        <button type="button" class="bubble" data-close>FERMER</button>
+                    </div>
+                </div>
+            </dialog>
+        {% endfor %}
+    </section>
+
+
+    {# Retour #}
+    <footer class="about-footer">
+        <a href="{{ path('app_home') }}" class="bubble" style="font-size: 0.8rem;">RETOUR À L'ACCUEIL</a>
+    </footer>
+
+</main>
+
+<script>
+    document.querySelectorAll('[data-open]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            document.getElementById(btn.dataset.open).showModal();
+        });
+    });
+    document.querySelectorAll('dialog.about-dialog').forEach(function (dlg) {
+        dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+        dlg.querySelector('[data-close]').addEventListener('click', function () { dlg.close(); });
+    });
+</script>
 {% endblock %}

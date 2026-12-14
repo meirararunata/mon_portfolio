@@ -3,51 +3,185 @@
 {% block title %}Manal - Portfolio{% endblock %}
 
 {% block body %}
-    {# l'aceuille #}
-    <div class="intro-container">
-        <div style="margin-bottom: 30px;">
-           {# On change .jpeg par .png ici #}
-<img src="{{ asset('manal.png') }}" alt="Manal's Portrait" 
-     style="width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 2px solid var(--rose-light);">
-        <span class="intro-text">Hello! I am</span>
+<style>
+    .home {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 40px 20px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 80px;
+        text-align: center;
+    }
+
+    .home-section {
+        width: 100%;
+        animation: home-fade 0.8s ease both;
+    }
+    .home-section:nth-child(2) { animation-delay: 0.1s; }
+    .home-section:nth-child(3) { animation-delay: 0.2s; }
+    .home-section:nth-child(4) { animation-delay: 0.3s; }
+
+    @keyframes home-fade {
+        from { opacity: 0; transform: translateY(16px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .home-section { animation: none; }
+    }
+
+    /* Accueil */
+    .home-photo {
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--rose-light);
+        box-shadow:
+            0 0 0 10px color-mix(in srgb, var(--rose-light) 12%, transparent),
+            0 20px 50px color-mix(in srgb, var(--rose-vif) 25%, transparent);
+        margin-bottom: 32px;
+    }
+    .home-hero h1 {
+        margin: 8px 0 12px;
+        letter-spacing: 0.12em;
+    }
+    .home-role {
+        color: var(--rose-vif);
+        opacity: 1;
+    }
+    .home-lead {
+        color: var(--rose-medium);
+        font-size: 1.1rem;
+        font-weight: 300;
+        line-height: 1.8;
+        max-width: 720px;
+        margin: 36px auto 0;
+    }
+
+    /* Boutons et étiquettes */
+    .home-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+    }
+    .home-tag {
+        font-size: 0.9rem;
+        padding: 14px 26px;
+    }
+
+    /* Titres de section */
+    .home-label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        font-size: 0.8rem;
+        letter-spacing: 5px;
+        margin-bottom: 28px;
+    }
+    .home-label::before,
+    .home-label::after {
+        content: "";
+        width: 48px;
+        height: 1px;
+        background: color-mix(in srgb, var(--rose-light) 45%, transparent);
+    }
+
+    /* Carte « En savoir plus » */
+    .home-card {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 48px 32px;
+        border: 1px solid color-mix(in srgb, var(--rose-light) 55%, transparent);
+        border-radius: 30px;
+        background: color-mix(in srgb, var(--rose-light) 6%, transparent);
+    }
+    .home-card h2 {
+        color: var(--rose-light);
+        margin: 0 0 14px;
+    }
+    .home-card p {
+        opacity: 0.8;
+        line-height: 1.7;
+        margin: 0 0 32px;
+    }
+
+    /* Bas de page */
+    .home-footer {
+        width: 100%;
+        margin-top: 20px;
+        padding: 56px 24px 40px;
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 50px 50px 0 0;
+    }
+    .home-footer small {
+        display: block;
+        margin-top: 36px;
+        font-size: 0.7rem;
+        letter-spacing: 2px;
+        opacity: 0.5;
+    }
+
+    @media (max-width: 600px) {
+        .home { gap: 56px; padding-top: 24px; }
+        .home-photo { width: 150px; height: 150px; }
+        .home-card { padding: 36px 22px; }
+        .home-label::before, .home-label::after { width: 24px; }
+    }
+</style>
+
+<main class="home">
+
+    {# Accueil #}
+    <section class="home-section home-hero">
+        <img src="{{ asset('manal.png') }}" alt="Portrait de Manal" class="home-photo">
+
+        <span class="intro-text">Bonjour ! Je suis</span>
         <h1>MANAL</h1>
-        <span class="intro-text" style="color: var(--rose-vif); opacity: 1;">STUDENT TELECOM NETWORKS </span>
-        
-        <p style="color: var(--rose-medium); font-size: 1.1rem; max-width: 800px; margin: 40px auto; line-height: 1.8; font-weight: 300;">
-            Hi, my name is Manal Ferdaoui. I'm a first-year student in telecommunications networks at the University Institute of Technology (IUT) in Roanne,I am in group A2 and welcome to my website.
-        </p>
-    </div>
+        <span class="intro-text home-role">ÉTUDIANTE EN RÉSEAUX ET TÉLÉCOMS</span>
 
-    {# navigation rapide le bulles dcp #}
-    <div class="bubble-container">
-        <a href="{{ path('app_competences') }}" class="bubble">My Skills</a>
-        <a href="{{ path('app_cv') }}" class="bubble">My Resume</a>
-        <a href="{{ path('app_contact') }}" class="bubble">Contact Me</a>
-    </div>  
-    <div class="intro-container" style="margin-top: 60px;">
-        <span class="intro-text" style="font-size: 0.8rem; letter-spacing: 5px;">Areas of Interest</span>
-        <div class="bubble-container" style="padding-top: 20px;">
-            <div class="bubble" style="font-size: 0.9rem; padding: 15px 25px;">UX/UI Design</div>
-            <div class="bubble" style="font-size: 0.9rem; padding: 15px 25px;">Cybersecurity</div>
-            <div class="bubble" style="font-size: 0.9rem; padding: 15px 25px;">AI Research</div>
+        <p class="home-lead">
+            Je m'appelle Manal Ferdaoui, étudiante en première année de réseaux et télécommunications
+            à l'IUT de Roanne, en groupe A1. Bienvenue sur mon site !
+        </p>
+    </section>
+
+    {# Navigation rapide #}
+    <section class="home-section">
+        <nav class="home-actions" aria-label="Navigation rapide">
+            <a href="{{ path('app_competences') }}" class="bubble">Mes compétences</a>
+            <a href="{{ path('app_cv') }}" class="bubble">Mon CV</a>
+            <a href="{{ path('app_contact') }}" class="bubble">Me contacter</a>
+        </nav>
+    </section>
+
+    {# Centres d'intérêt #}
+    <section class="home-section">
+        <span class="intro-text home-label">Centres d'intérêt</span>
+        <div class="home-actions">
+            <div class="bubble home-tag">Jeux video</div>
+            <div class="bubble home-tag">Sport</div>
+            <div class="bubble home-tag">photographie</div>
         </div>
-    </div>
+    </section>
 
-    <div class="intro-container" style="border: 1px solid var(--rose-light); padding: 40px; border-radius: 30px; margin-top: 50px; background: rgba(243, 213, 217, 0.05);">
-    <h2 style="color: var(--rose-light);">Learn More about me</h2>
-    <p style="opacity: 0.8; margin-bottom: 30px;">Discover my hobbies, personal projects, and what drives me every day.</p>
-    <a href="{{ path('app_about_more') }}" class="bubble" style="background: var(--rose-vif);">CLICK HERE</a>
-</div>
+    {# En savoir plus #}
+    <section class="home-section">
+        <div class="home-card">
+            <h2>En savoir plus sur moi</h2>
+            <p>Découvrez mes loisirs, mes projets personnels et ce qui me motive chaque jour.</p>
+            <a href="{{ path('app_about_more') }}" class="bubble" style="background: var(--rose-vif);">EN SAVOIR PLUS</a>
+        </div>
+    </section>
 
-    <div style="text-align: center; margin: 80px auto; max-width: 600px;">
-        <p style="color: var(--rose-light); font-size: 1.4rem; font-style: italic; opacity: 0.8;">
-            
-        </p>
-    </div>
+    {# Bas de page #}
+    <footer class="home-footer">
+        <a href="{{ path('app_contact') }}" class="bubble" style="background: var(--rose-vif); color: white;">Me contacter</a>
+        <small>© 2026 MANAL - CRÉÉ AVEC SYMFONY</small>
+    </footer>
 
-   {#bas de la page#}
-    <div style="text-align: center; margin-top: 100px; padding: 50px; background: rgba(0,0,0,0.2); border-radius: 50px 50px 0 0;">
-        <a href="{{ path('app_contact') }}" class="bubble" style="background: var(--rose-vif); color: white;">LET'S TALK</a>
-        <p style="margin-top: 40px; font-size: 0.7rem; opacity: 0.5; letter-spacing: 2px;">© 2026 MANAL - BUILT WITH SYMFONY</p>
-    </div>
+</main>
 {% endblock %}
