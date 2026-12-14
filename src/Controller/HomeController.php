@@ -69,6 +69,9 @@ class HomeController extends AbstractController
         }
 
         $erreurs = [];
+        if (!$this->isCsrfTokenValid('cv_telecharger', (string) $request->request->get('_token'))) {
+            $erreurs[] = 'Votre session a expiré. Rechargez la page puis réessayez.';
+        }
         if ('' === $champs['nom']) {
             $erreurs[] = 'Le nom est obligatoire.';
         }
@@ -111,6 +114,12 @@ class HomeController extends AbstractController
     public function contact(): Response
     {
         return $this->render('home/contact.html.twig');
+    }
+
+    #[Route('/outils', name: 'app_outils')]
+    public function outils(): Response
+    {
+        return $this->render('home/outils.html.twig');
     }
 
     private function renderCv(array $erreurs = [], array $valeurs = [], int $statut = 200): Response

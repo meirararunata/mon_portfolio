@@ -1,0 +1,121 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Outils réseau - Manal{% endblock %}
+
+{% block body %}
+<style>
+    .tool-page { max-width: 900px; margin: 60px auto 0; padding: 0 20px; text-align: center; }
+    .tool-page h1 { font-size: 3rem; }
+    .tool-lead { color: var(--rose-medium); font-weight: 300; line-height: 1.8; max-width: 700px; margin: 24px auto 40px; }
+    .tool-card {
+        background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+        backdrop-filter: blur(5px); border-radius: 30px; padding: 40px 32px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2); text-align: left;
+    }
+    .tool-card h2 { color: var(--rose-light); font-size: 1.4rem; margin-bottom: 20px; text-align: center; }
+    .tool-form { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-bottom: 26px; }
+    .tool-form input {
+        background: rgba(255,255,255,0.06); border: 1px solid rgba(243,213,217,0.4);
+        color: white; border-radius: 30px; padding: 12px 22px; font-family: inherit; min-width: 220px;
+    }
+    .tool-form input::placeholder { color: rgba(243,213,217,0.5); }
+    .tool-form button {
+        background: var(--rose-vif); color: white; border: 1px solid var(--rose-light);
+        border-radius: 30px; padding: 12px 30px; font-weight: 600; letter-spacing: 2px;
+        font-size: 0.85rem; text-transform: uppercase; transition: all .4s ease; cursor: pointer;
+    }
+    .tool-form button:hover { background: var(--mauve); transform: translateY(-3px); }
+    .tool-result { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .tool-result div { background: rgba(0,0,0,0.2); border-radius: 18px; padding: 14px 18px; }
+    .tool-result small { display: block; color: var(--rose-medium); text-transform: uppercase; letter-spacing: 3px; font-size: 0.65rem; opacity: .8; }
+    .tool-result span { font-family: monospace; font-size: 1.05rem; color: var(--rose-light); word-break: break-all; }
+    .tool-erreur { color: var(--rose-vif); text-align: center; min-height: 1.4em; }
+    .tool-bin { font-family: monospace; font-size: .85rem; color: var(--rose-medium); margin-top: 18px; word-break: break-all; text-align: center; }
+    .tool-bin b { color: var(--rose-vif); }
+    .tool-note { margin-top: 26px; font-size: .8rem; opacity: .6; text-align: center; font-weight: 300; }
+</style>
+
+<main class="tool-page">
+    <h1>Outils réseau</h1>
+    <p class="tool-lead">
+        Un petit outil que j'ai créé pour mettre en pratique ce que j'apprends en R&amp;T :
+        un calculateur de sous-réseaux IPv4. Entrez une adresse en notation CIDR et il donne
+        le masque, le réseau, le broadcast et le nombre d'hôtes.
+    </p>
+
+    <section class="tool-card">
+        <h2>Calculateur de sous-réseau IPv4</h2>
+        <form class="tool-form" id="calc-form" novalidate>
+            <input type="text" id="calc-input" value="192.168.1.10/24" placeholder="ex : 192.168.1.10/24" aria-label="Adresse IPv4 avec préfixe CIDR" autocomplete="off">
+            <button type="submit">Calculer</button>
+        </form>
+        <p class="tool-erreur" id="calc-erreur" role="alert"></p>
+        <div class="tool-result" id="calc-result"></div>
+        <p class="tool-bin" id="calc-bin"></p>
+        <p class="tool-note">Calcul fait directement dans votre navigateur : rien n'est envoyé ni enregistré.</p>
+    </section>
+</main>
+
+<script>
+(function () {
+    function versEntier(ip) {
+        var p = ip.split('.');
+        if (p.length !== 4) return null;
+        var n = 0;
+        for (var i = 0; i < 4; i++) {
+            if (!/^\d{1,3}$/.test(p[i]) || +p[i] > 255) return null;
+            n = n * 256 + (+p[i]);
+        }
+        return n;
+    }
+    function versIp(n) {
+        return [n / 16777216, n / 65536, n / 256, n].map(function (x) { return Math.floor(x) % 256; }).join('.');
+    }
+    function calculer(texte) {
+        var m = texte.trim().match(/^([\d.]+)\/(\d{1,2})$/);
+        if (!m) return { erreur: "Format attendu : adresse/préfixe, par exemple 192.168.1.10/24" };
+        var ip = versEntier(m[1]), cidr = +m[2];
+        if (ip === null) return { erreur: "Adresse IPv4 invalide (4 nombres de 0 à 255)." };
+        if (cidr > 32) return { erreur: "Le préfixe doit être compris entre 0 et 32." };
+        var taille = Math.pow(2, 32 - cidr);
+        var reseau = Math.floor(ip / taille) * taille;
+        var broadcast = reseau + taille - 1;
+        var masque = 4294967296 - taille;
+        var hotes = cidr >= 31 ? (cidr === 32 ? 1 : 2) : taille - 2;
+        return {
+            ip: ip, cidr: cidr, masque: versIp(masque % 4294967296), reseau: versIp(reseau), broadcast: versIp(broadcast),
+            premiere: cidr >= 31 ? versIp(reseau) : versIp(reseau + 1),
+            derniere: cidr >= 31 ? versIp(broadcast) : versIp(broadcast - 1),
+            hotes: hotes, generique: versIp(taille - 1)
+        };
+    }
+    function binaire(n, cidr) {
+        var s = '';
+        for (var i = 31; i >= 0; i--) {
+            var bit = Math.floor(n / Math.pow(2, i)) % 2;
+            var pos = 31 - i;
+            if (pos === cidr && cidr !== 0) s += '<b>|</b>';
+            if (pos > 0 && pos % 8 === 0) s += '.';
+            s += bit;
+        }
+        return s;
+    }
+    var form = document.getElementById('calc-form'), input = document.getElementById('calc-input');
+    var err = document.getElementById('calc-erreur'), out = document.getElementById('calc-result'), bin = document.getElementById('calc-bin');
+    function afficher() {
+        var r = calculer(input.value);
+        if (r.erreur) { err.textContent = r.erreur; out.innerHTML = ''; bin.innerHTML = ''; return; }
+        err.textContent = '';
+        var lignes = [
+            ['Masque', r.masque + ' (/' + r.cidr + ')'], ['Adresse réseau', r.reseau], ['Broadcast', r.broadcast],
+            ['Première adresse utilisable', r.premiere], ['Dernière adresse utilisable', r.derniere],
+            ['Nombre d\'hôtes', r.hotes.toLocaleString('fr-FR')], ['Masque inverse', r.generique]
+        ];
+        out.innerHTML = lignes.map(function (l) { return '<div><small>' + l[0] + '</small><span>' + l[1] + '</span></div>'; }).join('');
+        bin.innerHTML = 'Binaire : ' + binaire(r.ip, r.cidr) + ' <br>(<b>|</b> = séparation réseau / hôte)';
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); afficher(); });
+    afficher();
+})();
+</script>
+{% endblock %}

@@ -1,6 +1,16 @@
+{% set route = app.request.attributes.get('_route') %}
 <nav class="navbar">
-    <a href="{{ path('app_home') }}">Accueil</a> {# Présentation #}
-    <a href="{{ path('app_competences') }}">Eportfolio</a>
-    <a href="{{ path('app_cv') }}">Mon CV</a>
-    <a href="{{ path('app_contact') }}">Contact</a>
+    {% if route == 'app_home' %}
+        <a href="{{ path('app_home') }}">Home</a>
+        <a href="{{ path('app_competences') }}">E-portfolio</a>
+        <a href="{{ path('app_cv') }}">My resume</a>
+        <a href="{{ path('app_outils') }}">Tools</a>
+        <a href="{{ path('app_contact') }}">Contact</a>
+    {% else %}
+        <a href="{{ path('app_home') }}">Accueil</a>
+        <a href="{{ path('app_competences') }}">Eportfolio</a>
+        <a href="{{ path('app_cv') }}">Mon CV</a>
+        <a href="{{ path('app_outils') }}">Outils</a>
+        <a href="{{ path('app_contact') }}">Contact</a>
+    {% endif %}
 </nav>
