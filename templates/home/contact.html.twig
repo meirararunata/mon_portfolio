@@ -123,11 +123,10 @@
     </div>
 
     <div class="contact-card">
-        <span class="dispo">Recherche un contrat d'alternance, 2 ans  ou plus à partir de septembre 2027</span>
+        <span class="dispo">Recherche un contrat d'alternance, 2 ans à partir de septembre 2026</span>
 
         <div class="contact-actions">
             <a href="mailto:{{ email }}?subject={{ objet|url_encode }}&body={{ message|url_encode }}" class="bubble bubble-principal">M'envoyer un mail</a>
-            <a href="{{ asset('documents/CV_Manal_Ferdaoui.pdf') }}" class="bubble" data-cv-ouvrir>Télécharger mon CV</a>
             <a href="{{ github }}" target="_blank" rel="noopener" class="bubble">GitHub</a>
             {% if linkedin %}
                 <a href="{{ linkedin }}" target="_blank" rel="noopener" class="bubble">LinkedIn</a>
@@ -166,5 +165,4 @@
         })();
     </script>
 
-    {{ include('partials/_cv_dialog.html.twig') }}
 {% endblock %}

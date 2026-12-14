@@ -3,17 +3,225 @@
 {% block title %}Mon CV - Manal{% endblock %}
 
 {% block body %}
+    {% set erreurs = erreurs|default([]) %}
+    {% set valeurs = valeurs|default({}) %}
+    {% set objets = objets|default({}) %}
+
+    <style>
+        .cv-form-card {
+            max-width: 680px;
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 40px 35px;
+            border: 1px solid rgba(243, 213, 217, 0.2);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            scroll-margin-top: 100px;
+        }
+        .cv-form-card h2 {
+            margin: 0 0 25px 0;
+            color: var(--rose-light);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        .champ-ligne {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .champ { margin-bottom: 20px; min-width: 0; }
+        .champ label.etiquette {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--rose-light);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .champ label.etiquette span { opacity: 0.6; text-transform: none; letter-spacing: 0; }
+        .champ input[type=text],
+        .champ input[type=email],
+        .champ select,
+        .champ textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px 18px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 300;
+            transition: 0.3s;
+        }
+        .champ select option { color: #222; }
+        .champ textarea { min-height: 90px; resize: vertical; }
+        .champ input:focus, .champ select:focus, .champ textarea:focus {
+            outline: none;
+            border-color: var(--rose-vif);
+            box-shadow: 0 0 0 3px rgba(217, 150, 184, 0.25);
+        }
+        .formats { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .format-choix input { position: absolute; opacity: 0; pointer-events: none; }
+        .format-choix label {
+            display: block;
+            text-align: center;
+            padding: 16px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .format-choix label small { display: block; font-weight: 300; font-size: 0.72rem; opacity: 0.7; }
+        .format-choix input:checked + label {
+            background: linear-gradient(135deg, var(--rose-vif), var(--mauve));
+            border-color: var(--rose-light);
+        }
+        .format-choix input:focus-visible + label { outline: 2px solid var(--rose-light); outline-offset: 2px; }
+        .accord { display: flex; gap: 12px; align-items: flex-start; font-size: 0.8rem; font-weight: 300; color: var(--rose-medium); line-height: 1.5; }
+        .accord input { margin-top: 3px; accent-color: var(--rose-vif); flex: none; }
+        .cv-envoyer { width: 100%; margin-top: 10px; border: 1px solid var(--rose-light); cursor: pointer; font-family: inherit; font-size: 1rem; }
+        .cv-erreurs {
+            margin-bottom: 25px;
+            padding: 16px 20px;
+            border-radius: 16px;
+            border: 1px solid #ff8f8f;
+            background: rgba(255, 90, 90, 0.1);
+            color: #ffd0d0;
+            font-size: 0.85rem;
+        }
+        .cv-erreurs ul { margin: 0; padding-left: 20px; }
+        .cv-merci {
+            display: none;
+            margin-top: 20px;
+            padding: 16px 20px;
+            border-radius: 16px;
+            border: 1px solid #7be0a6;
+            background: rgba(123, 224, 166, 0.1);
+            color: #c9f5da;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        .piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+        @media (max-width: 600px) {
+            .cv-form-card { margin-left: 12px; margin-right: 12px; padding: 30px 20px; }
+            .champ-ligne, .formats { grid-template-columns: 1fr; gap: 0; }
+            .formats { gap: 12px; }
+            .navbar { gap: 4px; flex-wrap: wrap; }
+            .navbar a { padding: 8px 12px; letter-spacing: 1px; }
+            h1 { font-size: 3rem; }
+        }
+    </style>
+
     <div class="intro-container">
         <span class="intro-text">Mon parcours</span>
         <h1>MON CV</h1>
         <p style="color: var(--rose-medium); font-size: 1.1rem; max-width: 600px; margin: 20px auto;">
-            Cliquez ci-dessous pour récupérer mon CV, dans le format de votre choix.
+            Remplissez ce court formulaire pour télécharger mon CV, dans le format de votre choix.
         </p>
     </div>
 
-    <div class="bubble-container">
-        <a href="{{ asset('documents/CV_Manal_Ferdaoui.pdf') }}" class="bubble" data-cv-ouvrir>Télécharger mon CV</a>
+    <div class="cv-form-card" id="formulaire">
+        <h2>Télécharger mon CV</h2>
+
+        {% if erreurs %}
+            <div class="cv-erreurs" role="alert">
+                <ul>
+                    {% for e in erreurs %}<li>{{ e }}</li>{% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <form method="post" action="{{ path('app_cv_telecharger') }}" id="cv-form" novalidate>
+            <div class="champ-ligne">
+                <div class="champ">
+                    <label class="etiquette" for="f-nom">Nom</label>
+                    <input type="text" id="f-nom" name="nom" maxlength="80" required autocomplete="family-name" value="{{ valeurs.nom|default('') }}">
+                </div>
+                <div class="champ">
+                    <label class="etiquette" for="f-prenom">Prénom</label>
+                    <input type="text" id="f-prenom" name="prenom" maxlength="80" required autocomplete="given-name" value="{{ valeurs.prenom|default('') }}">
+                </div>
+            </div>
+
+            <div class="champ">
+                <label class="etiquette" for="f-email">Adresse email</label>
+                <input type="email" id="f-email" name="email" maxlength="150" required autocomplete="email" value="{{ valeurs.email|default('') }}">
+            </div>
+
+            <div class="champ">
+                <label class="etiquette" for="f-orga">Entreprise ou établissement <span>(facultatif)</span></label>
+                <input type="text" id="f-orga" name="organisation" maxlength="120" autocomplete="organization" value="{{ valeurs.organisation|default('') }}">
+            </div>
+
+            <div class="champ">
+                <label class="etiquette" for="f-objet">Objet de votre demande</label>
+                <select id="f-objet" name="objet" required>
+                    <option value="" disabled {{ valeurs.objet|default('') ? '' : 'selected' }}>Choisir…</option>
+                    {% for cle, libelle in objets %}
+                        <option value="{{ cle }}" {{ valeurs.objet|default('') == cle ? 'selected' : '' }}>{{ libelle }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="champ">
+                <label class="etiquette" for="f-message">Message <span>(facultatif)</span></label>
+                <textarea id="f-message" name="message" maxlength="500">{{ valeurs.message|default('') }}</textarea>
+            </div>
+
+            <div class="champ">
+                <span class="etiquette" style="display:block;margin-bottom:8px;color:var(--rose-light);font-size:.75rem;letter-spacing:2px;text-transform:uppercase;">Format</span>
+                <div class="formats">
+                    <div class="format-choix">
+                        <input type="radio" id="f-pdf" name="format" value="pdf" required {{ valeurs.format|default('pdf') == 'pdf' ? 'checked' : '' }}>
+                        <label for="f-pdf">PDF<small>Mise en page identique partout</small></label>
+                    </div>
+                    <div class="format-choix">
+                        <input type="radio" id="f-word" name="format" value="word" {{ valeurs.format|default('') == 'word' ? 'checked' : '' }}>
+                        <label for="f-word">Word<small>Version modifiable (.docx)</small></label>
+                    </div>
+                </div>
+            </div>
+
+            {# Champ piège invisible pour les robots : ne pas le remplir #}
+            <div class="piege" aria-hidden="true">
+                <label for="f-site">Ne pas remplir</label>
+                <input type="text" id="f-site" name="site_web" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="champ">
+                <div class="accord">
+                    <input type="checkbox" id="f-accord" name="accord" value="1" required>
+                    <label for="f-accord">J'accepte que mon nom, mon prénom, mon email et l'objet de ma demande soient enregistrés pour que Manal puisse savoir qui a consulté son CV. Ces informations ne sont ni partagées ni revendues.</label>
+                </div>
+            </div>
+
+            <button type="submit" class="bubble cv-envoyer">Télécharger mon CV</button>
+            <p class="cv-merci" id="cv-merci" role="status">Merci ! Votre téléchargement a démarré.</p>
+        </form>
     </div>
 
-    {{ include('partials/_cv_dialog.html.twig') }}
+    <script>
+        (function () {
+            var form = document.getElementById('cv-form');
+            var merci = document.getElementById('cv-merci');
+            if (!form) { return; }
+            // Le formulaire est vérifié par le navigateur avant l'envoi
+            form.removeAttribute('novalidate');
+            form.addEventListener('submit', function () {
+                if (!form.checkValidity()) { return; }
+                setTimeout(function () {
+                    merci.style.display = 'block';
+                    form.reset();
+                }, 1200);
+            });
+        })();
+    </script>
 {% endblock %}
