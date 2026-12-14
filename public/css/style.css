@@ -1,109 +1,64 @@
-/* 1. Import de la police en tout premier */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap');
+/* Styles ajoutés : pied de page commun et container Bootswatch (card) de l'accueil.
+   Ce fichier vient après style.css et utilise les mêmes variables de couleurs. */
 
-/* 2. Tes variables de couleurs */
-:root {
-    --bg-deep: #3d313c;      /* Fond prune sombre */
-    --rose-light: #f3d5d9;   /* Rose clair */
-    --rose-medium: #e1b1b4;  /* Vieux rose */
-    --rose-vif: #d996b8;     /* Rose orchidée */
-    --mauve: #b283a7;        /* Mauve */
-}
-
-/* 3. Ton style pour le corps de page */
-body {
-    background: radial-gradient(circle at top right, #7e667c, #3d313c, #1a1519);
-    color: white;
-    font-family: 'Poppins', sans-serif;
-    margin: 0;
-    min-height: 100vh;
-    overflow-x: hidden;
-}
-
-/* 4. Ta Navbar futuriste */
-.navbar {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(15px);
-    padding: 20px 0;
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.navbar a {
-    color: var(--rose-light);
-    text-decoration: none;
-    font-weight: 300;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    font-size: 0.85rem;
-    transition: all 0.4s ease;
-    padding: 10px 20px;
-    border-radius: 30px;
-}
-
-.navbar a:hover {
-    background: rgba(243, 213, 217, 0.1);
-    color: white;
-    letter-spacing: 5px;
-}
-
-/* 5. Ton texte d'introduction */
-.intro-container {
-    margin-top: 100px;
+/* ===== Pied de page présent sur toutes les pages ===== */
+.site-footer {
+    margin-top: 80px;
+    padding: 40px 24px 36px;
+    background: rgba(0, 0, 0, 0.25);
+    border-top: 1px solid rgba(243, 213, 217, 0.15);
     text-align: center;
-}
-
-h1 {
-    font-size: 5rem;
-    font-weight: 800;
-    margin: 0;
-    background: linear-gradient(to bottom, var(--rose-light), var(--rose-vif));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
-}
-
-.intro-text {
-    font-size: 1rem;
     color: var(--rose-medium);
-    text-transform: uppercase;
-    letter-spacing: 8px;
-    margin: 40px 0;
-    display: block;
-    opacity: 0.7;
+    font-size: 0.8rem;
+    font-weight: 300;
+    line-height: 1.7;
 }
-
-/* 6. Tes bulles de projets */
-.bubble-container {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 30px;
-    padding: 50px;
-}
-
-.bubble {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(5px);
-    color: white;
-    padding: 30px 50px;
-    border-radius: 20px;
-    text-decoration: none;
+.site-footer p { max-width: 760px; margin: 0 auto 8px; }
+.site-footer .site-footer-copy {
+    color: var(--rose-light);
     font-weight: 600;
-    font-size: 1.1rem;
-    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    letter-spacing: 1px;
+    font-size: 0.85rem;
 }
+.site-footer .site-footer-small { opacity: 0.6; font-size: 0.7rem; letter-spacing: 1px; margin-top: 14px; }
 
-.bubble:hover {
-    background: linear-gradient(135deg, var(--rose-vif), var(--mauve));
-    transform: translateY(-15px) scale(1.05);
-    box-shadow: 0 20px 40px rgba(217, 150, 184, 0.4);
-    border-color: var(--rose-light);
+/* ===== Container Bootswatch (card) « For more information » ===== */
+.card-info {
+    --bs-card-bg: rgba(243, 213, 217, 0.06);
+    --bs-card-cap-bg: rgba(243, 213, 217, 0.12);
+    --bs-card-border-color: rgba(243, 213, 217, 0.5);
+    --bs-card-color: #fff;
+    --bs-card-cap-color: var(--rose-light);
+    --bs-card-border-radius: 30px;
+    --bs-card-inner-border-radius: 29px;
+    max-width: 700px;
+    margin: 0 auto;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+.card-info .card-header {
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-size: 0.8rem;
+    padding: 18px 24px;
+}
+.card-info .card-body { padding: 40px 32px; }
+.card-info .card-title { color: var(--rose-light); font-size: 1.6rem; font-weight: 600; margin-bottom: 14px; }
+.card-info .card-text { opacity: 0.85; line-height: 1.7; margin-bottom: 28px; }
+.card-info .btn-primary {
+    --bs-btn-bg: var(--rose-vif);
+    --bs-btn-border-color: var(--rose-light);
+    --bs-btn-hover-bg: var(--mauve);
+    --bs-btn-hover-border-color: var(--rose-light);
+    --bs-btn-active-bg: var(--mauve);
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #fff;
+    border-radius: 30px;
+    padding: 12px 32px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+@media (max-width: 600px) {
+    .card-info .card-body { padding: 30px 22px; }
 }

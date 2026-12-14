@@ -118,18 +118,168 @@
             .navbar a { padding: 8px 12px; letter-spacing: 1px; }
             h1 { font-size: 3rem; }
         }
+
+        /* ===== Contenu du CV ===== */
+        .cv-entete { text-align: center; padding: 0 16px; }
+        .cv-poste {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 12px 28px;
+            border-radius: 30px;
+            border: 1px solid var(--rose-vif);
+            background: rgba(217, 150, 184, 0.12);
+            color: var(--rose-light);
+            font-weight: 600;
+            letter-spacing: 1px;
+            font-size: 1.05rem;
+        }
+        .cv-poste small { display: block; font-weight: 300; font-size: 0.8rem; letter-spacing: 1px; opacity: 0.8; margin-top: 2px; }
+        .cv-profil { max-width: 700px; margin: 28px auto 0; color: var(--rose-medium); font-weight: 300; line-height: 1.8; }
+        .cv-contenu { max-width: 900px; margin: 50px auto 0; padding: 0 16px; display: flex; flex-direction: column; gap: 30px; }
+        .cv-bloc {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 35px;
+            border: 1px solid rgba(243, 213, 217, 0.2);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+        .cv-bloc h2 {
+            margin: 0 0 25px 0;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--rose-light);
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--rose-vif);
+        }
+        .cv-item { display: grid; grid-template-columns: 150px 1fr; gap: 10px 25px; padding: 18px 0; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+        .cv-item:first-of-type { border-top: none; padding-top: 0; }
+        .cv-date { color: var(--rose-vif); font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; padding-top: 4px; }
+        .cv-item h3 { margin: 0; font-size: 1.05rem; font-weight: 600; color: white; }
+        .cv-lieu { color: var(--rose-medium); font-size: 0.9rem; font-weight: 300; margin: 2px 0 10px 0; }
+        .cv-item p, .cv-item li { font-weight: 300; font-size: 0.9rem; line-height: 1.7; color: rgba(255, 255, 255, 0.85); margin: 0 0 6px 0; }
+        .cv-item ul { margin: 0; padding-left: 18px; }
+        .cv-item li strong { color: var(--rose-light); font-weight: 600; }
+        .cv-comp-groupe { margin-bottom: 22px; }
+        .cv-comp-groupe:last-child { margin-bottom: 0; }
+        .cv-comp-groupe h3 { margin: 0 0 12px 0; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 3px; color: var(--rose-vif); font-weight: 600; }
+        .cv-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+        .cv-tags span { padding: 8px 18px; border-radius: 30px; border: 1px solid rgba(243, 213, 217, 0.35); background: rgba(255, 255, 255, 0.04); font-size: 0.85rem; font-weight: 300; }
+        @media (max-width: 600px) {
+            .cv-item { grid-template-columns: 1fr; gap: 4px; }
+            .cv-bloc { padding: 25px 20px; }
+        }
     </style>
 
-    <div class="intro-container">
+    <header class="intro-container cv-entete">
         <span class="intro-text">Mon parcours</span>
         <h1>MON CV</h1>
-        <p style="color: var(--rose-medium); font-size: 1.1rem; max-width: 600px; margin: 20px auto;">
-            Remplissez ce court formulaire pour télécharger mon CV, dans le format de votre choix.
+        <div class="cv-poste">
+            Technicienne Réseaux et Télécommunications de terrain
+            <small>Poste recherché : alternance de 2 ans (BUT Réseaux et Télécommunications)</small>
+        </div>
+        <p class="cv-profil">
+            Étudiante en BUT Réseaux et Télécommunications, je souhaite apprendre le métier de technicienne de terrain à vos côtés.
+            Forte d'une première immersion au CEA et d'un sens du contact client affirmé, je suis motivée à l'idée de m'investir
+            avec rigueur dans vos équipes pour monter en compétences et contribuer à la qualité de vos services.
         </p>
-    </div>
+    </header>
+
+    <main class="cv-contenu">
+
+        <section class="cv-bloc" id="formations">
+            <h2>Formations</h2>
+            <article class="cv-item">
+                <div class="cv-date">2025 – 2028<br>(en cours)</div>
+                <div>
+                    <h3>BUT Réseaux et Télécommunications</h3>
+                    <p class="cv-lieu">IUT de Roanne</p>
+                    <p>Apprentissage des bases de l'architecture réseaux, de la commutation et de la maintenance.</p>
+                </div>
+            </article>
+            <article class="cv-item">
+                <div class="cv-date">2023</div>
+                <div>
+                    <h3>Bac STI2D, Architecture et Construction</h3>
+                    <p class="cv-lieu">Lycée Pablo Neruda, Grenoble</p>
+                    <p>Mention Assez Bien.</p>
+                </div>
+            </article>
+        </section>
+
+        <section class="cv-bloc" id="experiences">
+            <h2>Expériences Professionnelles</h2>
+            <article class="cv-item">
+                <div class="cv-date">Décembre 2021</div>
+                <div>
+                    <h3>Stagiaire technique</h3>
+                    <p class="cv-lieu">CEA (Commissariat à l'énergie atomique), Grenoble</p>
+                    <ul>
+                        <li><strong>Rigueur technique :</strong> immersion dans un environnement de haute technologie nécessitant une précision absolue et le respect de protocoles de sécurité drastiques.</li>
+                        <li><strong>Maintenance et diagnostic :</strong> observation et assistance sur des problématiques techniques complexes pour garantir la continuité de service.</li>
+                        <li><strong>Adaptabilité :</strong> intégration rapide aux exigences d'un organisme de recherche de premier plan.</li>
+                    </ul>
+                </div>
+            </article>
+            <article class="cv-item">
+                <div class="cv-date">Projet SAÉ</div>
+                <div>
+                    <h3>Projet de déploiement réseau</h3>
+                    <p class="cv-lieu">IUT de Roanne, SAÉ 21</p>
+                    <ul>
+                        <li><strong>Routage et switching :</strong> Cisco Packet Tracer, VLAN (802.1Q), trunking, RIPv2, STP.</li>
+                        <li><strong>Sécurité réseau :</strong> ACL étendues, isolation de sous-réseaux, NAT/PAT.</li>
+                        <li><strong>Ingénierie d'adressage :</strong> maîtrise du VLSM et planification IP hiérarchique.</li>
+                        <li><strong>Services :</strong> serveurs Web, TFTP et administration d'équipements.</li>
+                    </ul>
+                </div>
+            </article>
+            <article class="cv-item">
+                <div class="cv-date">Projet SAÉ</div>
+                <div>
+                    <h3>Portfolio de compétences (PPP)</h3>
+                    <p class="cv-lieu">IUT de Roanne</p>
+                    <ul>
+                        <li><strong>Analyser et restituer :</strong> démarche réflexive pour identifier mes savoirs et savoir-faire techniques.</li>
+                        <li><strong>Communiquer :</strong> rédaction de synthèses professionnelles et argumentaire pour valoriser mes réalisations.</li>
+                        <li><strong>Produire et coder :</strong> interfaces web et applications en HTML5, CSS3, PHP, Java et JavaScript.</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <section class="cv-bloc" id="competences">
+            <h2>Compétences</h2>
+            <div class="cv-comp-groupe">
+                <h3>Techniques</h3>
+                <div class="cv-tags">
+                    <span>Administration réseau</span><span>Ingénierie IP</span><span>Sécurité et filtrage</span><span>Maintenance et infrastructure</span><span>Automatisation et scripting</span>
+                </div>
+            </div>
+            <div class="cv-comp-groupe">
+                <h3>Outils</h3>
+                <div class="cv-tags">
+                    <span>Cisco Packet Tracer</span><span>Visual Studio Code</span><span>GitHub</span><span>Microsoft Excel</span>
+                </div>
+            </div>
+            <div class="cv-comp-groupe">
+                <h3>Savoir-être</h3>
+                <div class="cv-tags">
+                    <span>Organisation</span><span>Action collective</span><span>Communication</span><span>Prise en compte des règles</span>
+                </div>
+            </div>
+            <div class="cv-comp-groupe">
+                <h3>Langues</h3>
+                <div class="cv-tags">
+                    <span>Français : C2</span><span>Anglais : A2</span><span>Italien : C2</span><span>Arabe : C2</span>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <div class="cv-form-card" id="formulaire">
         <h2>Télécharger mon CV</h2>
+        <p style="text-align:center;color:var(--rose-medium);font-weight:300;font-size:.9rem;margin:-10px 0 25px;">Remplissez ce court formulaire pour recevoir mon CV en PDF ou en Word.</p>
 
         {% if erreurs %}
             <div class="cv-erreurs" role="alert">

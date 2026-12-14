@@ -1,23 +1,26 @@
 <!DOCTYPE html>
-<html>
+<html lang="{% block lang %}fr{% endblock %}">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>{% block title %}Mon Portfolio{% endblock %}</title>
-        
+
         <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        
-        {# On garde Bootstrap pour la structure si besoin #}
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-        
+
+        {# Thème Bootswatch « Quartz » (Bootstrap 5.3). Chargé depuis Internet (CDN). #}
+        <link href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/quartz/bootstrap.min.css" rel="stylesheet">
+
         {# TON CSS QUI NE DOIT PAS CHANGER #}
         <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-        
+
+        {# Pied de page et container Bootswatch (fichier à part pour ne pas toucher à style.css) #}
+        <link rel="stylesheet" href="{{ asset('css/site.css') }}">
+
         {% block stylesheets %}{% endblock %}
 
         {% block javascripts %}
             {% block importmap %}{{ importmap('app') }}{% endblock %}
-            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
         {% endblock %}
     </head>
     <body>
@@ -25,5 +28,15 @@
         {{ include('partials/_nav.html.twig') }}
 
         {% block body %}{% endblock %}
+
+        {# Pied de page présent sur toutes les pages (protection contre la copie). L'accueil le remplace par sa version anglaise. #}
+        {% block footer %}
+            <footer class="site-footer">
+                <p class="site-footer-copy">© {{ 'now'|date('Y') }} Manal Ferdaoui. Tous droits réservés.</p>
+                <p>La reproduction, la copie ou la diffusion, totale ou partielle, du contenu de ce site (textes, photos, CV, mise en page) est interdite sans l'autorisation écrite de son auteure.</p>
+                <p>Crédits images : photographies personnelles de Manal Ferdaoui.{# Si tu ajoutes une image d'une autre source (ex. Pixabay), cite-la ici : « Image : nom de l'auteur, Pixabay ». #}</p>
+                <p class="site-footer-small">Site réalisé avec Symfony, dans le cadre de la SAÉ 1.04 — BUT Réseaux et Télécommunications, IUT de Roanne.</p>
+            </footer>
+        {% endblock %}
     </body>
 </html>
